@@ -1,0 +1,529 @@
+{
+ "state": "DRAFT, awaiting approval",
+ "made": "2027-01-01",
+ "circuit": "suzuka",
+ "name": "Suzuka Circuit",
+ "reference_season": 2026,
+ "about": "What is already held for Suzuka. Nothing here is to be downloaded again. Paths are from the root of a craft-with-claude checkout; the files themselves are private unless 'redistribution' says otherwise, and none is in this repository.",
+ "recover": {
+  "suzuka-baseline-2": "private release in nathanverrill/craft-with-claude-worlds; zip SHA-256 7d17454007de5f29e68a346742e2d26056e94130a238aa2862bfbbf36e81bf2f; unzip into mvp/data",
+  "suzuka-experiment-1": "private release in the same place; zip SHA-256 25de58dae90514cc2db6dd513685ef41a339a54daa8e2ede108cf3d36b86452d; unzip into the root; craft-with-claude tag of the same name"
+ },
+ "official": {
+  "length_m": 5807,
+  "corners": 18,
+  "direction": "clockwise at the first corner; a figure of eight",
+  "sector_lengths_m": [
+   2184,
+   2526,
+   1097
+  ],
+  "from": "fia_2026"
+ },
+ "frame": {
+  "crs": "EPSG:6674 (JGD2011 / Japan Plane Rectangular CS VI)",
+  "heights": "metres above mean sea level of Tokyo Bay"
+ },
+ "sources": [
+  {
+   "id": "osm",
+   "what": "OpenStreetMap, everything in the box 136.512 34.830 136.553 34.855, with history dates",
+   "use": "input",
+   "files": [
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/osm/overpass.json",
+     "bytes": 8032898,
+     "sha256": "1791bbf92618e627f45b3f902c129e30229559aceebcb512f9e718cee141ebb8"
+    }
+   ],
+   "data_date": "2026-12-24",
+   "fetched": "2026-12-24",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors",
+   "redistribution": "yes, with credit; a database made from it carries the same licence",
+   "recover": "suzuka-baseline-2",
+   "limits": "The lap line is a middle 0.45 m, 95% 1.82 m, from the measured one. Widths tagged 14 m on the West Straight; photographs show 9 to 9.5 m."
+  },
+  {
+   "id": "gsi_photo",
+   "what": "Japan's national aerial photograph, 690 tiles at zoom 18, 0.49 m a pixel on the ground",
+   "use": "input",
+   "files": [
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/gsi_photo/manifest.csv",
+     "bytes": 106276,
+     "sha256": "0d0692534465953ce50914405cc073283a534ec2f14f92ef9d62a16004aae7a8"
+    },
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/gsi_photo/tiles/",
+     "files": 690,
+     "sha256": "each tile's checksum is in manifest.csv"
+    }
+   ],
+   "data_date": "unknown: a mosaic; tile files dated 2025-08-12",
+   "fetched": "2026-12-24",
+   "licence": "GSI Tiles terms of use (compatible with CC BY 4.0)",
+   "credit": "Geospatial Information Authority of Japan (GSI Tiles, seamlessphoto)",
+   "redistribution": "yes, with credit; some survey uses need an application under Japan's Survey Act",
+   "recover": "suzuka-baseline-2",
+   "limits": "The better placed of the two pictures, but undated: shows an older state in places."
+  },
+  {
+   "id": "esri",
+   "what": "Esri World Imagery, 690 tiles at zoom 18, 0.49 m a pixel on the ground",
+   "use": "input",
+   "files": [
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/esri/manifest.csv",
+     "bytes": 124906,
+     "sha256": "6a509849b56659dda2d0baf039156ec605b81c5d2d962e65a074ba9dedb113fe"
+    },
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/esri/tiles/",
+     "files": 690,
+     "sha256": "each tile's checksum is in manifest.csv"
+    }
+   ],
+   "data_date": "2025-07-31",
+   "fetched": "2026-12-24",
+   "licence": "Esri Master Agreement / terms of use: proprietary",
+   "credit": "Esri, Vantor",
+   "redistribution": "no, without Esri's permission; shapes traced from it: terms to be checked",
+   "recover": "suzuka-baseline-2",
+   "limits": "The newest picture held, eight months before the 2026 race. Stated accuracy 5 m: needs registering to gsi_photo."
+  },
+  {
+   "id": "gsi_dem5a",
+   "what": "Japan's 5 m laser ground heights, 20 tiles at zoom 15",
+   "use": "input",
+   "files": [
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/gsi_dem5a/manifest.csv",
+     "bytes": 2936,
+     "sha256": "126038946b46ecdd5acf9f42c338842384d4c97311078a109c82c248888ad67f"
+    },
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/gsi_dem5a/tiles/",
+     "files": 20,
+     "sha256": "each tile's checksum is in manifest.csv"
+    }
+   ],
+   "data_date": "airborne laser survey; flight date not in the tiles",
+   "fetched": "2026-12-24",
+   "licence": "GSI Tiles terms of use (compatible with CC BY 4.0)",
+   "credit": "Geospatial Information Authority of Japan (GSI Tiles, DEM5A)",
+   "redistribution": "yes, with credit; some survey uses need an application under Japan's Survey Act",
+   "recover": "suzuka-baseline-2",
+   "limits": "Above mean sea level of Tokyo Bay. The tiles do not say JGD2011 or JGD2024. 0.3 m standard deviation where the laser reached ground. Too coarse for banking, kerbs or bumps. Sees only one of two roads at the crossover."
+  },
+  {
+   "id": "fia_2026",
+   "what": "FIA, 2026 Japanese Grand Prix, document 6 (26 March 2026), 6 pages: circuit map, pit lane drawing, emergency exits, service roads and red zones, paddock plan",
+   "use": "input, read first",
+   "files": [
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/fia_2026_map/suzuka_2026.pdf",
+     "bytes": 3225835,
+     "sha256": "d78ed4ffc860e28f78d41b6ea8a5fd6ad368aa16deef97bc9ec93a0232b0d494"
+    }
+   ],
+   "data_date": "2026-03-26",
+   "fetched": "2026-12-16",
+   "licence": "© FIA / Formula One World Championship Ltd, all rights reserved",
+   "credit": "FIA",
+   "redistribution": "no: reference only",
+   "recover": "suzuka-baseline-2",
+   "limits": "The circuit map's drawn track is to scale (0.2 m fit to the lap). Symbols beside the track, the pit lane sketch and printed 'x m after Tn' distances are not positions."
+  },
+  {
+   "id": "fia_2026_text",
+   "what": "The text of the same document, as extracted",
+   "use": "input",
+   "files": [
+    {
+     "path": "mvp/data/sources/suzuka/fia_event_notes.txt",
+     "bytes": 32682,
+     "sha256": "d6e71cf8caf1bc5b3ddf4f573a460572dcc40e047ed8af6efb6d421d2a22f1e7"
+    }
+   ],
+   "data_date": "2026-03-26",
+   "fetched": "2026-12-16",
+   "licence": "as fia_2026",
+   "credit": "FIA",
+   "redistribution": "no: reference only",
+   "recover": "suzuka-experiment-1"
+  },
+  {
+   "id": "f1_2026_diagram",
+   "what": "Formula 1's published 2026 circuit diagram: straight mode zones, overtake points, sectors, corner numbers",
+   "use": "input, to know what exists",
+   "files": [
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/f1_map/suzuka_2026_detailed.png",
+     "bytes": 132885,
+     "sha256": "b6de5171f66fbdb0ae10c4a23541d1db66651a555ddb3e0e441213b6f032255e"
+    }
+   ],
+   "data_date": "2026",
+   "fetched": "2027-01-01",
+   "licence": "© Formula One, all rights reserved",
+   "credit": "Formula One",
+   "redistribution": "no: reference only",
+   "recover": "suzuka-experiment-1",
+   "limits": "A schematic: gives no positions."
+  },
+  {
+   "id": "facts",
+   "what": "87 sourced facts about the circuit, collected from the operator's guide and others",
+   "use": "input",
+   "files": [
+    {
+     "path": "plugins/circuits/data/suzuka.json",
+     "bytes": 36477,
+     "sha256": "d951dd7a76fd5edead073dc0f85f106385373248af25365bc92eeca64cc34a55"
+    }
+   ],
+   "data_date": "2026-12-23",
+   "fetched": "2026-12-23",
+   "licence": "facts; each source's terms are listed in the file",
+   "credit": "per fact",
+   "redistribution": "already public in craft-with-claude",
+   "recover": "craft-with-claude, tag suzuka-experiment-1"
+  },
+  {
+   "id": "multiviewer",
+   "what": "MultiViewer circuit record 46: lap trace, corner points, 22 light panels",
+   "use": "check, and season items for 2025",
+   "files": [
+    {
+     "path": "mvp/data/geopackage/suzuka/raw/multiviewer/track.json",
+     "bytes": 31400,
+     "sha256": "57b58b6143d6c220721a2b766acc723ce28755f1f893d4b24ec3fb5f4629baa2"
+    }
+   ],
+   "data_date": "2025",
+   "fetched": "2026-12-16",
+   "licence": "none stated; unofficial copy of F1 timing data",
+   "credit": "MultiViewer",
+   "redistribution": "no: private use",
+   "recover": "suzuka-baseline-2",
+   "limits": "Still the 2025 record when asked for 2026. The FIA's 2026 map numbers 29 panels."
+  },
+  {
+   "id": "openf1_10006",
+   "what": "The 2025 Japanese Grand Prix as recorded: 20 cars, 640,980 positions, laps, 21 pit stops, tyres, race control, weather, result",
+   "use": "input to the race, never to the map",
+   "files": [
+    {
+     "path": "mvp/data/raw/openf1/10006/race.json.gz",
+     "bytes": 5493504,
+     "sha256": "50404f1a4699eb72bf553bb9ff50690fc9354c31320850364139200fe80612ce"
+    }
+   ],
+   "data_date": "2025-04-06",
+   "fetched": "2026-12-22",
+   "licence": "CC BY-NC-SA 4.0; Formula One owns the underlying data",
+   "credit": "OpenF1 (openf1.org)",
+   "redistribution": "non-commercial, with credit, same licence; the underlying data is Formula One's",
+   "recover": "suzuka-baseline-2",
+   "limits": "One position a middle 0.24 s apart, 3.3 s at worst. Every car is on nearly one path: it does not show true lateral position."
+  },
+  {
+   "id": "operator_documents",
+   "what": "The operator's press documents on the 2009 rebuilding: plan (2008) and sections (2009)",
+   "use": "input",
+   "files": [
+    {
+     "path": "mvp/data/heights/suzuka/official/2008-03-01_rebuilding_plan.pdf",
+     "bytes": 999836,
+     "sha256": "bd72f6d702c7dfc58525d7ceb3eaa47570c65d9041e4fac22100e8836dc27dcb"
+    },
+    {
+     "path": "mvp/data/heights/suzuka/official/2009-04-09_rebuilding.pdf",
+     "bytes": 1347163,
+     "sha256": "a5960f52b91200d78995d0b5d53a8d4900ed27adcef03c994852626540a1bef5"
+    }
+   ],
+   "data_date": "2008-03-01; 2009-04-09",
+   "fetched": "2026-12-29",
+   "licence": "© Mobilityland, all rights reserved",
+   "credit": "Honda Mobilityland",
+   "redistribution": "no: reference only",
+   "recover": "suzuka-experiment-1"
+  },
+  {
+   "id": "photos",
+   "what": "82 photographs of the circuit from Wikimedia Commons; author, licence and page of each in credits.json",
+   "use": "input, for what things are and how high",
+   "files": [
+    {
+     "path": "mvp/data/heights/suzuka/photos/credits.json",
+     "bytes": 26782,
+     "sha256": "81dee825d22ea92d3834aed7b33a5cafd85292e8e24083fa9920d305322f485a"
+    },
+    {
+     "path": "mvp/data/heights/suzuka/photos/",
+     "files": 82,
+     "sha256": "in the experiment archive's checksum list"
+    }
+   ],
+   "data_date": "various; per photograph",
+   "fetched": "2026-12-29",
+   "licence": "per photograph: CC BY, CC BY-SA or CC0",
+   "credit": "per photograph",
+   "redistribution": "yes, with each one's credit and terms",
+   "recover": "suzuka-experiment-1"
+  },
+  {
+   "id": "heights_list",
+   "what": "Heights of stands and buildings, each marked documented, measured, estimated or guess",
+   "use": "only the documented and measured ones",
+   "files": [
+    {
+     "path": "mvp/data/heights/suzuka/heights.json",
+     "bytes": 67515,
+     "sha256": "d529346fa9c306a5da731cbcc69f317e5f30b7b642c060169fe496a221d74280"
+    }
+   ],
+   "data_date": "2026-12-30",
+   "fetched": "made here",
+   "licence": "mixed: the estimated ones come from a work with no licence stated",
+   "credit": "per item",
+   "redistribution": "no, as a whole",
+   "recover": "suzuka-experiment-1"
+  },
+  {
+   "id": "tumftm",
+   "what": "TUMFTM race track database: centre line with widths, from satellite pictures",
+   "use": "check",
+   "files": [
+    {
+     "path": "mvp/data/sources/suzuka/tumftm_track.csv",
+     "bytes": 40662,
+     "sha256": "b4d3e325edd1e85e4e73765a80f7203b741e6dff5cceec4260390716c10eee67"
+    }
+   ],
+   "data_date": "not stated; the database last changed 2021-09-18",
+   "fetched": "2026-12-16",
+   "licence": "LGPL-3.0",
+   "credit": "TUM Institute of Automotive Technology",
+   "redistribution": "yes, under its licence",
+   "recover": "suzuka-experiment-1"
+  },
+  {
+   "id": "bacinger",
+   "what": "One line for the lap",
+   "use": "rough check",
+   "files": [
+    {
+     "path": "app/out/sources/bacinger/f1-circuits-master/circuits/jp-1962.geojson",
+     "bytes": 5114,
+     "sha256": "14419e615c3805ac74547de107ddb46872be0697bf279e2254130d495f086eee"
+    }
+   ],
+   "data_date": "not stated",
+   "fetched": "2026-12-16",
+   "licence": "MIT",
+   "credit": "Tomislav Bacinger",
+   "redistribution": "yes, with the notice",
+   "recover": "private data repository of craft-with-claude"
+  }
+ ],
+ "not_held": [
+  {
+   "what": "The 2026 race, OpenF1 session 11253 (29 March 2026)",
+   "effect": "the reference season's own race cannot be replayed",
+   "get": "OpenF1, free, about 5 to 6 MB; needs the go"
+  },
+  {
+   "what": "Aerial pictures from 2026",
+   "effect": "changes between July 2025 and the March 2026 race are not seen"
+  },
+  {
+   "what": "Positions of the 2026 light panels, marshal posts and barrier openings",
+   "effect": "known to exist from fia_2026; stay unplaced"
+  },
+  {
+   "what": "Heights finer than 5 m",
+   "effect": "no banking, crown or kerb heights"
+  },
+  {
+   "what": "Garage numbers, grid slots and pit lines measured on the ground",
+   "effect": "from drawings and photographs only, where visible"
+  }
+ ],
+ "held_but_left_out": [
+  {
+   "what": "Terrarium worldwide heights",
+   "path": "mvp/data/sources/suzuka/terrarium.json",
+   "why": "about 30 m detail; replaced by gsi_dem5a"
+  },
+  {
+   "what": "Earlier, smaller OpenStreetMap extract",
+   "path": "mvp/data/sources/suzuka/osm.json",
+   "why": "replaced by osm"
+  },
+  {
+   "what": "Formula 1's pre-2026 diagram",
+   "path": "mvp/data/geopackage/suzuka/raw/f1_map/Japan_Circuit_pre2026.png",
+   "why": "another season"
+  },
+  {
+   "what": "GlobalBuildingAtlas heights",
+   "path": "mvp/data/heights/suzuka/buildings_gba.json",
+   "why": "predicted, not measured; 63 of 285 plainly wrong"
+  },
+  {
+   "what": "Meta/WRI tree heights",
+   "path": "mvp/data/heights/suzuka/tree_heights_meta.tif",
+   "why": "predicted from pictures; a last resort for woods only"
+  },
+  {
+   "what": "noribento/suzuka-3d data files",
+   "path": "mvp/data/heights/suzuka/noribento-suzuka-3d/",
+   "why": "no licence stated"
+  }
+ ],
+ "decisions_kept": [
+  {
+   "decision": "2026 is the reference season; items from other seasons keep their own season",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "Esri is the primary picture and GSI corroborates. Made for consistency with the map that existed then; the plan's decision 1 asks whether it holds for a fresh map",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "Where two pictures show different states of a place, they are never averaged into one that never existed. Seen in only one picture: flagged",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "Measured widths stand. They are not widened to match tagged or published ones",
+   "decided": "2026-12-29"
+  },
+  {
+   "decision": "Timing lines are not moved only because their distance from a corner point differs",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "The FIA's two East course service roads are real features of the place",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "Each FIA paddock is mapped on its own, and is race-weekend operational ground, not garages",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "The inside Degner wall runs straight (the old barrier-37 had a knot in it)",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "The Spoon paved infield runs on to its south-west edge, without the pile of barriers at the tip (old runoff-12)",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "The proposed second wall west of Spoon's infield duplicates a mapped one and is rejected",
+   "decided": "2027-01-01"
+  },
+  {
+   "decision": "Infields are not reserved merely because the circuit surrounds them",
+   "decided": "2027-01-01"
+  }
+ ],
+ "decisions_kept_note": "These are rulings, not shapes. Shapes are drawn again from the sources.",
+ "comparison_only": {
+  "rule": "Not inputs. Whoever makes the new map does not open these until the new map is locked.",
+  "items": [
+   {
+    "what": "Approved map",
+    "state": "approved, tag suzuka-baseline-2",
+    "files": [
+     {
+      "path": "mvp/data/circuits/suzuka/circuit.geojson",
+      "bytes": 1611503,
+      "sha256": "eefcee706b93cda1f2e5cc9862dcc475b2349acb8d7d2c06e7f9127292858a40"
+     },
+     {
+      "path": "mvp/data/circuits/suzuka/surroundings.geojson",
+      "bytes": 785336,
+      "sha256": "4885071bf9e60e8a88d3651e2a394726a471f65689a68e5c95ea106533932bbc"
+     }
+    ]
+   },
+   {
+    "what": "What was traced by eye for it",
+    "state": "approved with the map",
+    "files": [
+     {
+      "path": "mvp/data/circuits/suzuka/trace.json",
+      "bytes": 16644,
+      "sha256": "67afc9d4f5b0a0847c517949bb562e79bfd3b81072006d26bfa96d4c6dedcebc"
+     }
+    ]
+   },
+   {
+    "what": "Candidate map, corrections, paddock uses",
+    "state": "never approved",
+    "files": [
+     {
+      "path": "mvp/data/circuits/suzuka/candidate/circuit.geojson",
+      "bytes": 2028953,
+      "sha256": "44a5b7b170e151e3d5fbda8732bae2943619289dfb27415c0ce1561f30889b4d"
+     },
+     {
+      "path": "mvp/data/circuits/suzuka/candidate/corrections.geojson",
+      "bytes": 2886,
+      "sha256": "64c9cdabf617ff4e20cb616a0dd99c29ac5bca172b0533ac565e9fdcbfa83514"
+     },
+     {
+      "path": "mvp/data/circuits/suzuka/candidate/event_uses.geojson",
+      "bytes": 4475,
+      "sha256": "e11662a011498358ace3bb0048e7f42bea72e38fe5805220c0c45fb6a4d11810"
+     }
+    ]
+   },
+   {
+    "what": "Reservation",
+    "state": "never approved",
+    "files": [
+     {
+      "path": "mvp/circuits/suzuka/reservation.geojson",
+      "bytes": 62780,
+      "sha256": "09337c7a4da9197b901f008c7efcb9688dab09b42b82afd9c21cd896a56e00fc"
+     },
+     {
+      "path": "mvp/circuits/suzuka/reservation_sections.geojson",
+      "bytes": 707217,
+      "sha256": "cdddee5c10ea380c5f5cdd5cef565c0cf3c4dfb1fed38ba2dfdb353d6ba52709"
+     },
+     {
+      "path": "mvp/circuits/suzuka/reservation_design.geojson",
+      "bytes": 230445,
+      "sha256": "2b0303795072c5de03b1422cf848475f8bd99a30e8e7b5352e69b9910b08f444"
+     }
+    ]
+   },
+   {
+    "what": "Race check and compact package",
+    "state": "working",
+    "files": [
+     {
+      "path": "mvp/data/circuits/suzuka/replay.html",
+      "bytes": 5663442,
+      "sha256": "7d0f7ff80e5ca15b9283f2fe68d98d8e3c081e0b56037816aa0bc32e88899ea9"
+     },
+     {
+      "path": "mvp/data/circuits/suzuka/replay.md",
+      "bytes": 1172,
+      "sha256": "89480232cd8fe69b6b51e3431584f0fe30e875f9f66b9e65212638f9f3cfd88c"
+     },
+     {
+      "path": "mvp/data/event/10006/replay.json.gz",
+      "bytes": 641427,
+      "sha256": "6a1d19217964c74aed7da7cdc9f18492b4166f016692a33c8022a7044ddf7e40"
+     }
+    ]
+   }
+  ]
+ }
+}
